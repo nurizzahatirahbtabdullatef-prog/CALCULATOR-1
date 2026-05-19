@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Penukar Unit Malaysia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F2EC;
+    --bg2: #EDEAD2;
+    --surface: #FFFFF8;
+    --surface2: #F7F5EE;
+    --border: #D8D4C4;
+    --border2: #C8C3AE;
+    --text: #1A1814;
+    --text2: #5C5849;
+    --text3: #9A9280;
+    --accent: #2D4A3E;
+    --accent2: #3D6455;
+    --accent-light: #E8F0EE;
+    --accent-text: #1A2E28;
+    --gold: #8B6914;
+    --gold-light: #F5EDD4;
+    --red: #8B2A1A;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-lg: 0 2px 8px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--accent);
+    padding: 0 2rem;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: #E8F0EE;
+    letter-spacing: 0.01em;
+  }
+  .topbar-logo span { color: #9FD4B8; }
+  .topbar-sub {
+    font-size: 11px;
+    color: #7AB5A0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: flex;
+    flex: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    gap: 0;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    padding: 1.5rem 0;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0 1.25rem 0.75rem;
+    display: block;
+  }
+  .cat-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 1.25rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--text2);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .cat-btn:hover { background: var(--surface2); color: var(--text); }
+  .cat-btn.active {
+    background: var(--accent-light);
+    color: var(--accent-text);
+    font-weight: 500;
+    border-left-color: var(--accent);
+  }
+  .cat-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background: var(--surface2);
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .cat-btn.active .cat-icon { background: var(--accent); color: white; }
+  .cat-divider { height: 1px; background: var(--border); margin: 0.75rem 1.25rem; }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    padding: 2rem 2.5rem;
+    min-width: 0;
+  }
+
+  .page-header { margin-bottom: 1.75rem; }
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .page-desc { font-size: 13px; color: var(--text3); margin-top: 4px; }
+
+  /* CONVERTER CARD */
+  .conv-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .conv-body { padding: 1.75rem; }
+  .conv-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1.25rem;
+  }
+  .field-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .field-input {
+    width: 100%;
+    height: 52px;
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 14px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(45,74,62,0.08);
+  }
+  .field-input::placeholder { color: var(--text3); font-size: 16px; }
+
+  .field-select {
+    width: 100%;
+    height: 44px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 10px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    margin-top: 6px;
+  }
+  .field-select:focus { border-color: var(--accent); }
+
+  .swap-col { display: flex; align-items: flex-end; padding-bottom: 2px; }
+  .swap-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text2);
+    font-size: 16px;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .swap-btn:hover { background: var(--accent); color: white; border-color: var(--accent); transform: rotate(180deg); }
+
+  /* RESULT */
+  .result-area {
+    background: var(--accent);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .result-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    color: #E8F0EE;
+    letter-spacing: -0.5px;
+  }
+  .result-unit-lbl {
+    font-size: 14px;
+    color: #7AB5A0;
+    font-weight: 400;
+  }
+  .result-placeholder { font-size: 16px; color: #5A8A7A; font-style: italic; }
+
+  /* FORMULA */
+  .formula-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 1.75rem;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    min-height: 38px;
+  }
+
+  /* QUICK REF TABLE */
+  .ref-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+    overflow: hidden;
+  }
+  .ref-header {
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ref-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .local-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    background: var(--gold-light);
+    color: var(--gold);
+    border: 1px solid #D4B86A;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .ref-table { width: 100%; border-collapse: collapse; }
+  .ref-table th {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text3);
+    text-align: left;
+    padding: 8px 1.25rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .ref-table td {
+    font-size: 13px;
+    padding: 9px 1.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: middle;
+  }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table tr:hover td { background: var(--surface2); }
+  .unit-name { font-weight: 500; color: var(--text); }
+  .unit-state {
+    font-size: 11px;
+    background: var(--accent-light);
+    color: var(--accent-text);
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  td.mono { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text3); }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .topbar { padding: 0 1rem; }
+    .layout { flex-direction: column; }
+    .sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .sidebar-label { width: 100%; }
+    .cat-btn {
+      width: auto;
+      padding: 7px 14px;
+      border-left: none;
+      border-bottom: 2px solid transparent;
+      font-size: 12.5px;
+    }
+    .cat-btn.active { border-bottom-color: var(--accent); border-left-color: transparent; }
+    .cat-divider { display: none; }
+    .main { padding: 1.25rem; }
+    .conv-row { grid-template-columns: 1fr; }
+    .swap-col { justify-content: center; padding: 0; }
+    .swap-btn { transform: rotate(90deg); }
+    .swap-btn:hover { transform: rotate(270deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">Penukar Unit <span>Malaysia</span></div>
+  <div class="topbar-sub">Unit Standard &amp; Tempatan</div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <span class="sidebar-label">Kategori</span>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="page-header">
+      <div class="page-title" id="pageTitle">Panjang</div>
+      <div class="page-desc" id="pageDesc">Tukar unit panjang termasuk unit tradisional Melayu</div>
+    </div>
+
+    <div class="conv-card">
+      <div class="conv-body">
+        <div class="conv-row">
+          <div class="field">
+            <label class="field-label">Nilai input</label>
+            <input class="field-input" type="number" id="fromVal" placeholder="Masukkan nilai..." oninput="convert('from')" />
+            <select class="field-select" id="fromUnit" onchange="convert('from')"></select>
+          </div>
+          <div class="swap-col">
+            <button class="swap-btn" onclick="swapUnits()" title="Tukar susunan">
+              &#8644;
+            </button>
+          </div>
+          <div class="field">
+            <label class="field-label">Nilai output</label>
+            <input class="field-input" type="number" id="toVal" placeholder="—" oninput="convert('to')" />
+            <select class="field-select" id="toUnit" onchange="convert('from')"></select>
+          </div>
+        </div>
+
+        <div class="result-area" id="resultArea">
+          <span class="result-placeholder" id="resultPlaceholder">Masukkan nilai untuk melihat keputusan...</span>
+          <span class="result-num" id="resultNum" style="display:none"></span>
+          <span class="result-unit-lbl" id="resultUnitLbl" style="display:none"></span>
+        </div>
+      </div>
+      <div class="formula-row">
+        <span id="formulaText">—</span>
+      </div>
+    </div>
+
+    <!-- LOCAL UNITS TABLE -->
+    <div class="ref-card" id="refCard">
+      <div class="ref-header">
+        <div class="ref-title">Rujukan Unit Tempatan</div>
+        <div class="local-badge">Malaysia</div>
+      </div>
+      <table class="ref-table" id="refTable"></table>
+    </div>
+  </main>
+</div>
+
+<script>
+const CATEGORIES = [
+  {
+    id: "panjang", label: "Panjang", icon: "📏",
+    desc: "Tukar unit panjang termasuk unit tradisional Melayu",
+    groups: {
+      "Standard Antarabangsa": [
+        {id:"mm",    label:"Milimeter (mm)",       factor:0.001},
+        {id:"cm",    label:"Sentimeter (cm)",       factor:0.01},
+        {id:"m",     label:"Meter (m)",             factor:1},
+        {id:"km",    label:"Kilometer (km)",        factor:1000},
+        {id:"in",    label:"Inci (in)",             factor:0.0254},
+        {id:"ft",    label:"Kaki / Feet (ft)",      factor:0.3048},
+        {id:"yd",    label:"Ela / Yard (yd)",       factor:0.9144},
+        {id:"mi",    label:"Batu / Mile (mi)",      factor:1609.344},
+        {id:"nmi",   label:"Batu Nautika (nmi)",    factor:1852},
+      ],
+      "Unit Tempatan Malaysia": [
+        {id:"jengkal", label:"Jengkal (span tangan)",    factor:0.2286,  note:"Lebar tangan terbuka, lebih kurang 9 inci",                        state:"Seluruh Malaysia"},
+        {id:"hasta",   label:"Hasta (cubit)",             factor:0.4572,  note:"Dari siku ke hujung jari, 2 jengkal",                             state:"Seluruh Malaysia"},
+        {id:"depa",    label:"Depa",                      factor:1.8288,  note:"Rentang dua belah tangan, ≈ 6 kaki",                              state:"Seluruh Malaysia"},
+        {id:"kaki_m",  label:"Kaki Melayu",               factor:0.3048,  note:"Hampir sama dengan kaki British",                                 state:"Seluruh Malaysia"},
+        {id:"rantai",  label:"Rantai / Chain",             factor:20.1168, note:"Unit ukur tanah, ≈ 66 kaki British",                             state:"Seluruh Malaysia"},
+        {id:"jarak",   label:"Jarak (≈ 100 depa)",        factor:182.88,  note:"Unit jarak tradisional, ≈ 100 depa",                              state:"Kelantan, Terengganu"},
+        {id:"batu_m",  label:"Batu Melayu",                factor:1853.18, note:"Unit jarak jauh, berbeza sedikit dari batu British",              state:"Seluruh Malaysia"},
+      ]
+    },
+    locals: [
+      {name:"Jengkal",  equiv:"≈ 22.86 cm",  note:"Lebar tapak tangan terbuka",       state:"Seluruh Malaysia"},
+      {name:"Hasta",    equiv:"≈ 45.72 cm",  note:"Siku ke hujung jari tengah",       state:"Seluruh Malaysia"},
+      {name:"Depa",     equiv:"≈ 1.83 m",    note:"Rentang kedua-dua tangan",         state:"Seluruh Malaysia"},
+      {name:"Rantai",   equiv:"≈ 20.12 m",   note:"Digunakan dalam ukur tanah",       state:"Seluruh Malaysia"},
+      {name:"Jarak",    equiv:"≈ 182.9 m",   note:"≈ 100 depa",                       state:"Kelantan, Terengganu"},
+      {name:"Batu Melayu", equiv:"≈ 1.85 km",note:"Unit perjalanan tradisional",      state:"Seluruh Malaysia"},
+    ]
+  },
+  {
+    id: "berat", label: "Berat / Jisim", icon: "⚖️",
+    desc: "Tukar unit berat dan jisim termasuk ukuran tradisional",
+    groups: {
+      "Standard Antarabangsa": [
+        {id:"mcg",  label:"Mikrogram (µg)",     factor:0.000000001},
+        {id:"mg",   label:"Miligram (mg)",       factor:0.000001},
+        {id:"g",    label:"Gram (g)",            factor:0.001},
+        {id:"kg",   label:"Kilogram (kg)",       factor:1},
+        {id:"t",    label:"Tan Metrik (t)",      factor:1000},
+        {id:"oz",   label:"Auns / Ounce (oz)",  factor:0.028349523},
+        {id:"lb",   label:"Paun / Pound (lb)",  factor:0.45359237},
+        {id:"st",   label:"Stone (st)",          factor:6.35029318},
+        {id:"ton_uk",label:"Tan UK (long ton)", factor:1016.0469},
+      ],
+      "Unit Tempatan Malaysia": [
+        {id:"akar",  label:"Akar",              factor:0.003765,  note:"Unit terkecil dalam sistem Melayu tradisional",          state:"Seluruh Malaysia"},
+        {id:"mayam", label:"Mayam (emas)",      factor:0.003320,  note:"Digunakan untuk menimbang emas di Utara Semenanjung",    state:"Kedah, Perlis, Kelantan"},
+        {id:"tahil", label:"Tahil (tael)",      factor:0.037799,  note:"Unit biasa dalam perdagangan tradisional",               state:"Seluruh Malaysia"},
+        {id:"kati",  label:"Kati",              factor:0.60479,   note:"16 tahil; masih digunakan dalam pasaran tradisional",    state:"Seluruh Malaysia"},
+        {id:"pikul", label:"Pikul",             factor:60.479,    note:"100 kati; unit untuk barang dagangan berat",             state:"Seluruh Malaysia"},
+        {id:"bahara",label:"Bahara",            factor:199.2,     note:"≈ 3 pikul; digunakan dalam perdagangan pelabuhan lama",  state:"Melaka, Johor"},
+      ]
+    },
+    locals: [
+      {name:"Akar",   equiv:"≈ 3.77 g",   note:"Unit terkecil ukuran berat Melayu",      state:"Seluruh Malaysia"},
+      {name:"Mayam",  equiv:"≈ 3.32 g",   note:"Khusus untuk menimbang emas",             state:"Kedah, Perlis, Kelantan"},
+      {name:"Tahil",  equiv:"≈ 37.8 g",   note:"Masih digunakan di kedai tradisional",    state:"Seluruh Malaysia"},
+      {name:"Kati",   equiv:"≈ 605 g",    note:"16 tahil, ≈ 1.33 paun",                  state:"Seluruh Malaysia"},
+      {name:"Pikul",  equiv:"≈ 60.5 kg",  note:"100 kati, unit untuk komoditi",           state:"Seluruh Malaysia"},
+      {name:"Bahara", equiv:"≈ 199 kg",   note:"Digunakan dalam perdagangan Selat",       state:"Melaka, Johor"},
+    ]
+  },
+  {
+    id: "luas", label: "Luas", icon: "🗺️",
+    desc: "Tukar unit luas termasuk unit ukur tanah tradisional",
+    groups: {
+      "Standard Antarabangsa": [
+        {id:"mm2",  label:"Milimeter persegi (mm²)",  factor:0.000001},
+        {id:"cm2",  label:"Sentimeter persegi (cm²)", factor:0.0001},
+        {id:"m2",   label:"Meter persegi (m²)",       factor:1},
+        {id:"km2",  label:"Kilometer persegi (km²)",  factor:1000000},
+        {id:"ha",   label:"Hektar (ha)",              factor:10000},
+        {id:"ac",   label:"Ekar / Acre (ac)",         factor:4046.8564},
+        {id:"sqft", label:"Kaki persegi (sq ft)",     factor:0.09290304},
+        {id:"sqyd", label:"Ela persegi (sq yd)",      factor:0.83612736},
+        {id:"sqmi", label:"Batu persegi (sq mi)",     factor:2589988.11},
+      ],
+      "Unit Tempatan Malaysia": [
+        {id:"jemba",    label:"Jemba",                    factor:3.3445,    note:"Unit luas terkecil dalam ukuran tanah Melayu",                   state:"Kelantan, Terengganu"},
+        {id:"sq_rantai",label:"Rantai persegi (sq chain)",factor:404.6856,  note:"Biasa dalam doku geran tanah lama",                              state:"Seluruh Malaysia"},
+        {id:"relong",   label:"Relong / Orlong",          factor:5321.6,    note:"≈ 1.315 ekar; digunakan dalam ukuran sawah padi",                state:"Kelantan, Kedah, Perak"},
+        {id:"relung",   label:"Relung",                   factor:11469.6,   note:"≈ 2.833 ekar; unit luas tanah pertanian",                        state:"Johor, Melaka, Negeri Sembilan"},
+        {id:"mukim_luas",label:"Mukim (anggaran)",        factor:25900000,  note:"Anggaran purata luas sebuah mukim",                              state:"Seluruh Malaysia"},
+      ]
+    },
+    locals: [
+      {name:"Jemba",         equiv:"≈ 3.34 m²",  note:"Unit terkecil ukuran tanah tradisional",   state:"Kelantan, Terengganu"},
+      {name:"Rantai persegi",equiv:"≈ 404.7 m²", note:"Dipakai dalam geran tanah lama",           state:"Seluruh Malaysia"},
+      {name:"Relong / Orlong",equiv:"≈ 0.53 ha", note:"Ukuran sawah padi di Utara",               state:"Kedah, Perak, Kelantan"},
+      {name:"Relung",        equiv:"≈ 1.15 ha",  note:"Tanah pertanian di Selatan",               state:"Johor, Melaka, N. Sembilan"},
+    ]
+  },
+  {
+    id: "isipadu", label: "Isi Padu", icon: "🪣",
+    desc: "Tukar unit isi padu cecair dan pepejal",
+    groups: {
+      "Standard Antarabangsa": [
+        {id:"ml",     label:"Mililiter (ml)",       factor:0.001},
+        {id:"cl",     label:"Sentiliter (cl)",       factor:0.01},
+        {id:"dl",     label:"Desiliter (dl)",        factor:0.1},
+        {id:"l",      label:"Liter (L)",             factor:1},
+        {id:"m3",     label:"Meter padu (m³)",       factor:1000},
+        {id:"tsp",    label:"Sudu teh (tsp, US)",    factor:0.00492892},
+        {id:"tbsp",   label:"Sudu makan (tbsp, US)", factor:0.01478676},
+        {id:"cup",    label:"Cawan / Cup (US)",      factor:0.2365882},
+        {id:"floz",   label:"Fluid ounce (US fl oz)",factor:0.02957353},
+        {id:"pt_us",  label:"Pint (US)",             factor:0.4731765},
+        {id:"qt_us",  label:"Quart (US)",            factor:0.9463529},
+        {id:"gal_us", label:"Gelen US (US gal)",     factor:3.785412},
+        {id:"gal_uk", label:"Gelen UK (Imperial)",   factor:4.546092},
+        {id:"bbl",    label:"Tong minyak (bbl)",     factor:158.9873},
+      ],
+      "Unit Tempatan Malaysia": [
+        {id:"cupak",  label:"Cupak",      factor:1.13652,  note:"¼ gantang; ukuran beras dan bijirin",              state:"Seluruh Malaysia"},
+        {id:"naleh",  label:"Naleh",      factor:2.27305,  note:"½ gantang, digunakan dalam jualan beras",          state:"Kelantan, Terengganu"},
+        {id:"gantang",label:"Gantang",   factor:4.54609,  note:"4 cupak; unit utama ukuran bijirin dan cecair",     state:"Seluruh Malaysia"},
+        {id:"sukat",  label:"Sukat",      factor:0.56826,  note:"⅛ gantang; digunakan untuk bahan masakan",         state:"Seluruh Malaysia"},
+      ]
+    },
+    locals: [
+      {name:"Cupak",   equiv:"≈ 1.14 L",  note:"¼ gantang, ukuran beras",         state:"Seluruh Malaysia"},
+      {name:"Naleh",   equiv:"≈ 2.27 L",  note:"½ gantang",                        state:"Kelantan, Terengganu"},
+      {name:"Gantang", equiv:"≈ 4.55 L",  note:"Unit utama isi padu tradisional",  state:"Seluruh Malaysia"},
+      {name:"Sukat",   equiv:"≈ 0.57 L",  note:"⅛ gantang untuk masakan",         state:"Seluruh Malaysia"},
+    ]
+  },
+  {
+    id: "suhu", label: "Suhu", icon: "🌡️",
+    desc: "Tukar unit suhu antara skala Celsius, Fahrenheit dan Kelvin",
+    groups: {
+      "Skala Suhu": [
+        {id:"C", label:"Celsius (°C)",     toBase:v=>v,             fromBase:v=>v},
+        {id:"F", label:"Fahrenheit (°F)",  toBase:v=>(v-32)*5/9,   fromBase:v=>v*9/5+32},
+        {id:"K", label:"Kelvin (K)",       toBase:v=>v-273.15,      fromBase:v=>v+273.15},
+        {id:"R", label:"Rankine (°R)",     toBase:v=>(v-491.67)*5/9,fromBase:v=>v*9/5+491.67},
+        {id:"De",label:"Delisle (°De)",    toBase:v=>100-v*2/3,     fromBase:v=>(100-v)*3/2},
+      ]
+    },
+    locals: []
+  },
+  {
+    id: "masa", label: "Masa", icon: "⏱️",
+    desc: "Tukar unit masa dari nanosaat hingga dekad",
+    groups: {
+      "Unit Masa": [
+        {id:"ns",  label:"Nanosaat (ns)",         factor:1e-9},
+        {id:"us",  label:"Mikrosaat (µs)",         factor:1e-6},
+        {id:"ms",  label:"Milisaat (ms)",          factor:0.001},
+        {id:"s",   label:"Saat (s)",               factor:1},
+        {id:"min", label:"Minit (min)",            factor:60},
+        {id:"hr",  label:"Jam (hr)",               factor:3600},
+        {id:"day", label:"Hari",                   factor:86400},
+        {id:"wk",  label:"Minggu",                 factor:604800},
+        {id:"mo",  label:"Bulan (≈30.44 hari)",   factor:2629800},
+        {id:"yr",  label:"Tahun (365.25 hari)",    factor:31557600},
+        {id:"dec", label:"Dekad",                  factor:315576000},
+        {id:"cen", label:"Abad",                   factor:3155760000},
+      ]
+    },
+    locals: []
+  },
+  {
+    id: "kelajuan", label: "Kelajuan", icon: "💨",
+    desc: "Tukar unit kelajuan dan halaju",
+    groups: {
+      "Unit Kelajuan": [
+        {id:"mps",  label:"Meter/saat (m/s)",        factor:1},
+        {id:"kph",  label:"Kilometer/jam (km/h)",    factor:0.277778},
+        {id:"mph",  label:"Batu/jam (mph)",           factor:0.44704},
+        {id:"knot", label:"Knot (nautical)",          factor:0.514444},
+        {id:"fps",  label:"Kaki/saat (ft/s)",         factor:0.3048},
+        {id:"mach", label:"Mach (udara, ≈343 m/s)", factor:343},
+        {id:"c",    label:"Kelajuan cahaya (c)",      factor:299792458},
+      ]
+    },
+    locals: []
+  },
+  {
+    id: "data", label: "Data Digital", icon: "💾",
+    desc: "Tukar unit data digital dari bit hingga petabyte",
+    groups: {
+      "Unit Data": [
+        {id:"bit",  label:"Bit (b)",          factor:1},
+        {id:"B",    label:"Byte (B)",         factor:8},
+        {id:"KB",   label:"Kilobyte (KB)",    factor:8e3},
+        {id:"MB",   label:"Megabyte (MB)",    factor:8e6},
+        {id:"GB",   label:"Gigabyte (GB)",    factor:8e9},
+        {id:"TB",   label:"Terabyte (TB)",    factor:8e12},
+        {id:"PB",   label:"Petabyte (PB)",    factor:8e15},
+        {id:"KiB",  label:"Kibibyte (KiB)",   factor:8192},
+        {id:"MiB",  label:"Mebibyte (MiB)",   factor:8388608},
+        {id:"GiB",  label:"Gibibyte (GiB)",   factor:8589934592},
+        {id:"TiB",  label:"Tebibyte (TiB)",   factor:8796093022208},
+      ]
+    },
+    locals: []
+  },
+  {
+    id: "tekanan", label: "Tekanan", icon: "🔩",
+    desc: "Tukar unit tekanan dan daya",
+    groups: {
+      "Unit Tekanan": [
+        {id:"pa",    label:"Pascal (Pa)",             factor:1},
+        {id:"kpa",   label:"Kilopascal (kPa)",        factor:1000},
+        {id:"mpa",   label:"Megapascal (MPa)",        factor:1000000},
+        {id:"bar",   label:"Bar",                     factor:100000},
+        {id:"mbar",  label:"Milibar (mbar)",          factor:100},
+        {id:"atm",   label:"Atmosfera (atm)",         factor:101325},
+        {id:"psi",   label:"PSI (lb/in²)",            factor:6894.757},
+        {id:"torr",  label:"Torr / mmHg",             factor:133.322},
+        {id:"inhg",  label:"Inci raksa (inHg)",       factor:3386.389},
+      ]
+    },
+    locals: []
+  },
+  {
+    id: "tenaga", label: "Tenaga", icon: "⚡",
+    desc: "Tukar unit tenaga, kerja dan haba",
+    groups: {
+      "Unit Tenaga": [
+        {id:"j",    label:"Joule (J)",               factor:1},
+        {id:"kj",   label:"Kilojoule (kJ)",          factor:1000},
+        {id:"mj",   label:"Megajoule (MJ)",          factor:1000000},
+        {id:"cal",  label:"Kalori (cal)",             factor:4.184},
+        {id:"kcal", label:"Kilokalori / Kalori makanan (kcal)", factor:4184},
+        {id:"wh",   label:"Watt-jam (Wh)",            factor:3600},
+        {id:"kwh",  label:"Kilowatt-jam (kWh)",       factor:3600000},
+        {id:"ev",   label:"Elektron-volt (eV)",       factor:1.60218e-19},
+        {id:"btu",  label:"BTU (British Thermal Unit)",factor:1055.06},
+        {id:"ftlb", label:"Kaki-paun (ft·lb)",        factor:1.35582},
+      ]
+    },
+    locals: []
+  },
+];
+
+let currentCat = CATEGORIES[0];
+
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = '<span class="sidebar-label">Kategori</span>';
+  CATEGORIES.forEach((cat, i) => {
+    if(i === 4) {
+      const div = document.createElement('div');
+      div.className = 'cat-divider';
+      sb.appendChild(div);
+    }
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (cat.id === currentCat.id ? ' active' : '');
+    btn.innerHTML = `<span class="cat-icon">${cat.icon}</span>${cat.label}`;
+    btn.onclick = () => selectCat(cat);
+    sb.appendChild(btn);
+  });
+}
+
+function selectCat(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    if(b.textContent.trim().includes(cat.label)) b.classList.add('active');
+  });
+  document.getElementById('pageTitle').textContent = cat.label;
+  document.getElementById('pageDesc').textContent = cat.desc;
+  buildSelects();
+  clearResult();
+}
+
+function buildSelects() {
+  ['fromUnit','toUnit'].forEach((selId, idx) => {
+    const sel = document.getElementById(selId);
+    sel.innerHTML = '';
+    Object.entries(currentCat.groups).forEach(([grp, units]) => {
+      const og = document.createElement('optgroup');
+      og.label = grp;
+      units.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        opt.textContent = u.label;
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
+    });
+    if(idx === 1) {
+      const all = Object.values(currentCat.groups).flat();
+      if(all.length > 1) sel.selectedIndex = 1;
+    }
+  });
+  buildRefTable();
+}
+
+function buildRefTable() {
+  const ref = document.getElementById('refCard');
+  const tbody = document.getElementById('refTable');
+  if(!currentCat.locals || currentCat.locals.length === 0) {
+    ref.style.display = 'none';
+    return;
+  }
+  ref.style.display = '';
+  tbody.innerHTML = `<tr>
+    <th>Unit</th><th>Bersamaan</th><th>Keterangan</th><th>Negeri / Kawasan</th>
+  </tr>`;
+  currentCat.locals.forEach(row => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="unit-name">${row.name}</span></td>
+      <td class="mono">${row.equiv}</td>
+      <td>${row.note}</td>
+      <td><span class="unit-state">${row.state}</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function getUnit(id) {
+  return Object.values(currentCat.groups).flat().find(u => u.id === id);
+}
+function toBase(v, u) { return u.toBase ? u.toBase(v) : v * u.factor; }
+function fromBase(v, u) { return u.fromBase ? u.fromBase(v) : v / u.factor; }
+
+function formatNum(n) {
+  if(n === null || isNaN(n) || !isFinite(n)) return '—';
+  const abs = Math.abs(n);
+  if(abs === 0) return '0';
+  if(abs >= 0.001 && abs < 1e10) return parseFloat(n.toPrecision(8)).toLocaleString('ms-MY', {maximumSignificantDigits:8});
+  return n.toExponential(5);
+}
+
+function clearResult() {
+  document.getElementById('fromVal').value = '';
+  document.getElementById('toVal').value = '';
+  document.getElementById('resultPlaceholder').style.display = '';
+  document.getElementById('resultNum').style.display = 'none';
+  document.getElementById('resultUnitLbl').style.display = 'none';
+  document.getElementById('formulaText').textContent = '—';
+}
+
+function convert(dir) {
+  const fid = document.getElementById('fromUnit').value;
+  const tid = document.getElementById('toUnit').value;
+  const fu = getUnit(fid), tu = getUnit(tid);
+  let val, result;
+  if(dir === 'from') {
+    val = parseFloat(document.getElementById('fromVal').value);
+    if(isNaN(val)) { document.getElementById('toVal').value=''; showPlaceholder(); return; }
+    result = fromBase(toBase(val, fu), tu);
+    document.getElementById('toVal').value = parseFloat(result.toPrecision(10));
+  } else {
+    val = parseFloat(document.getElementById('toVal').value);
+    if(isNaN(val)) { document.getElementById('fromVal').value=''; showPlaceholder(); return; }
+    result = fromBase(toBase(val, tu), fu);
+    document.getElementById('fromVal').value = parseFloat(result.toPrecision(10));
+  }
+  const dispVal = dir==='from' ? val : parseFloat(document.getElementById('toVal').value);
+  const dispResult = dir==='from' ? result : val;
+  document.getElementById('resultPlaceholder').style.display = 'none';
+  const rn = document.getElementById('resultNum');
+  const rl = document.getElementById('resultUnitLbl');
+  rn.style.display = '';
+  rl.style.display = '';
+  rn.textContent = formatNum(dir==='from' ? result : val);
+  rl.textContent = tu.label;
+  const fromLbl = dir==='from' ? fu.label : tu.label;
+  const toLbl   = dir==='from' ? tu.label : fu.label;
+  const fromV   = dir==='from' ? val : result;
+  const toV     = dir==='from' ? result : val;
+  document.getElementById('formulaText').textContent = formatNum(fromV) + ' ' + fromLbl + '  =  ' + formatNum(toV) + ' ' + toLbl;
+}
+
+function showPlaceholder() {
+  document.getElementById('resultPlaceholder').style.display = '';
+  document.getElementById('resultNum').style.display = 'none';
+  document.getElementById('resultUnitLbl').style.display = 'none';
+  document.getElementById('formulaText').textContent = '—';
+}
+
+function swapUnits() {
+  const fs = document.getElementById('fromUnit');
+  const ts = document.getElementById('toUnit');
+  [fs.value, ts.value] = [ts.value, fs.value];
+  const fv = document.getElementById('fromVal').value;
+  const tv = document.getElementById('toVal').value;
+  document.getElementById('fromVal').value = tv;
+  document.getElementById('toVal').value = fv;
+  if(fv || tv) convert('from');
+}
+
+buildSidebar();
+buildSelects();
+</script>
+</body>
+</html>
